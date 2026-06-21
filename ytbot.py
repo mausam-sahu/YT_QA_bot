@@ -116,8 +116,9 @@ def retrieve_context(question: str, faiss_index, k: int = 4) -> str:
 
 
 def get_llm():
-    load_dotenv()
-    api_key = os.getenv("GROQ_API_KEY")
+    import os
+
+    api_key = os.environ["GROQ_API_KEY"]
 
     if not api_key:
         raise ValueError("GROQ_API_KEY is missing. Add it to your .env file or environment variables.")
